@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Bobo ✦ MAHA</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #1b0309;
+      --burgundy-dark: #2d0712;
+      --burgundy-main: #4c0d1f;
+      --burgundy-rich: #6d162f;
+      --gold: #d4af37;
+      --gold-bright: #f5e6ad;
+      --ivory: #fdf9f1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 12%, var(--burgundy-rich) 0%, var(--burgundy-main) 42%, var(--burgundy-dark) 78%, var(--bg-deep) 100%);
+      color: var(--ivory);
+      font-family: 'Tajawal', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .lace-corner { position: fixed; width: 165px; height: 165px; pointer-events: none; opacity: 0.32; z-index: 1; }
+    .tl { top: 8px; left: 8px; }
+    .tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+    .gold-dust { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .sparkle { position: absolute; width: 3px; height: 3px; background: var(--gold-bright); border-radius: 50%; box-shadow: 0 0 8px var(--gold); animation: twinkle 4.5s infinite ease-in-out; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.12; transform: scale(0.7); } 50% { opacity: 0.9; transform: scale(1.3); } }
+    .gate-wrapper { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 420px; transition: all 0.7s ease; }
+    .gate-wrapper.hidden { opacity: 0; pointer-events: none; transform: scale(0.92) translateY(-15px); position: absolute; }
+    .envelope-stage { text-align: center; cursor: pointer; transition: transform 0.4s ease; }
+    .envelope-stage:hover { transform: translateY(-5px); }
+    .envelope-prompt { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--gold-bright); margin-bottom: 18px; letter-spacing: 0.8px; }
+    .velvet-envelope { position: relative; width: 320px; height: 210px; background: linear-gradient(145deg, #540f23, #310713); border: 1.5px solid var(--gold); border-radius: 10px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(212, 175, 55, 0.15); overflow: hidden; }
+    .velvet-envelope::before { content: ""; position: absolute; inset: 8px; border: 1px dashed rgba(212, 175, 55, 0.45); border-radius: 6px; z-index: 4; pointer-events: none; }
+    .env-flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 118px solid #69142c; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4)); }
+    .env-pocket { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 160px solid #450b1b; border-right: 160px solid #450b1b; border-bottom: 108px solid #380815; border-top: 102px solid transparent; z-index: 2; }
+    .wax-seal-btn { position: absolute; top: 86px; left: 50%; transform: translateX(-50%); width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #f7e39c, #c99c28 68%, #85620c); border: 2px solid #f5e6ad; box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 0 8px rgba(43, 8, 18, 0.5); display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 1px; color: var(--bg-deep); z-index: 5; transition: transform 0.3s; }
+    .envelope-stage:hover .wax-seal-btn { transform: translateX(-50%) scale(1.08); }
+    .pass-card { display: none; background: linear-gradient(160deg, rgba(45, 7, 18, 0.94), rgba(24, 3, 9, 0.97)); border: 1.5px solid var(--gold); box-shadow: 0 0 0 6px rgba(27, 3, 9, 0.8), 0 0 0 7px rgba(212, 175, 55, 0.35), 0 28px 65px rgba(0, 0, 0, 0.75); border-radius: 18px; padding: 40px 28px; width: 100%; text-align: center; position: relative; animation: cardEmerges 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .pass-card::before { content: ""; position: absolute; inset: 9px; border: 1px dashed rgba(212, 175, 55, 0.45); border-radius: 12px; pointer-events: none; }
+    @keyframes cardEmerges { from { opacity: 0; transform: translateY(25px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .pass-card.shake { animation: shake 0.4s ease; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-5px); } }
+    .pass-greeting { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.55rem; color: var(--gold-bright); margin-bottom: 20px; letter-spacing: 0.5px; }
+    .pass-input { width: 100%; padding: 13px; background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 10px; color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.3rem; text-align: center; letter-spacing: 6px; outline: none; margin-bottom: 18px; }
+    .pass-input:focus { border-color: var(--gold); box-shadow: 0 0 16px rgba(212, 175, 55, 0.35); }
+    .gold-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, #b88d1e 0%, #f0d683 50%, #a87e14 100%); color: var(--bg-deep); border: none; border-radius: 10px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 2px; cursor: pointer; transition: transform 0.2s, box-shadow 0.3s; }
+    .gold-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(212, 175, 55, 0.4); }
+    .error-msg { color: #ff9ebb; font-family: 'Cormorant Garamond', serif; font-size: 1rem; margin-top: 10px; min-height: 18px; }
+    .main-wrapper { display: none; flex-direction: column; align-items: center; max-width: 680px; width: 100%; z-index: 4; gap: 38px; padding-bottom: 60px; animation: revealPage 1s ease forwards; }
+    .main-wrapper.visible { display: flex; }
+    @keyframes revealPage { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-title { text-align: center; }
+    .hero-title small { font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 4px; color: var(--gold); display: block; margin-bottom: 6px; }
+    .hero-title h1 { font-family: 'Cinzel', serif; font-size: 2.7rem; font-weight: 700; letter-spacing: 8px; color: var(--gold-bright); text-shadow: 0 4px 20px rgba(212, 175, 55, 0.35); }
+    .vintage-radio { width: 100%; background: linear-gradient(145deg, #3b0a17, #20040b); border: 2px solid var(--gold); border-radius: 22px; padding: 20px; box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 22px rgba(212, 175, 55, 0.14); display: grid; grid-template-columns: 90px 1fr 90px; gap: 16px; align-items: center; }
+    @media (max-width: 540px) { .vintage-radio { grid-template-columns: 1fr; } .speaker-grille { height: 42px !important; } }
+    .speaker-grille { height: 125px; border-radius: 12px; border: 1.5px solid rgba(212, 175, 55, 0.55); background-color: #170207; background-image: radial-gradient(var(--gold) 1.2px, transparent 1.2px); background-size: 8px 8px; opacity: 0.85; box-shadow: inset 0 0 12px rgba(0,0,0,0.85); }
+    .radio-center { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .radio-dial { width: 100%; background: linear-gradient(180deg, #291809, #3f260e); border: 1.5px solid var(--gold); border-radius: 10px; padding: 12px 14px; box-shadow: inset 0 0 16px rgba(245, 230, 173, 0.25); position: relative; text-align: center; }
+    .dial-scale { display: flex; justify-content: space-between; font-family: 'Cinzel', serif; font-size: 0.64rem; color: rgba(245, 230, 173, 0.6); border-bottom: 1px solid rgba(212, 175, 55, 0.35); padding-bottom: 4px; margin-bottom: 8px; }
+    .dial-needle { position: absolute; top: 0; bottom: 0; left: 64%; width: 2px; background: #ff5e7e; box-shadow: 0 0 8px #ff5e7e; }
+    .song-name { font-family: 'Cormorant Garamond', serif; font-size: 1.18rem; font-weight: 700; color: var(--gold-bright); margin-bottom: 4px; }
+    .song-lyrics { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.98rem; color: rgba(253, 249, 241, 0.88); line-height: 1.35; }
+    .radio-controls { display: flex; align-items: center; gap: 14px; }
+    .knob-btn { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #f5e6ad, #b88d1e 75%, #6e5008); border: 2px solid #2b0812; color: #2b0812; font-weight: bold; font-size: 0.95rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: transform 0.2s; display: flex; align-items: center; justify-content: center; }
+    .knob-btn:hover { transform: scale(1.08); }
+    .equalizer { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+    .bar { width: 3px; height: 5px; background: var(--gold); border-radius: 2px; }
+    .equalizer.playing .bar { animation: bounceBar 0.8s infinite ease-in-out; }
+    .equalizer.playing .bar:nth-child(2) { animation-delay: 0.2s; }
+    .equalizer.playing .bar:nth-child(3) { animation-delay: 0.4s; }
+    .equalizer.playing .bar:nth-child(4) { animation-delay: 0.1s; }
+    .equalizer.playing .bar:nth-child(5) { animation-delay: 0.3s; }
+    @keyframes bounceBar { 0%, 100% { height: 5px; } 50% { height: 18px; } }
+    .section-card { width: 100%; background: rgba(36, 6, 14, 0.78); border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 18px; padding: 28px 22px; text-align: center; backdrop-filter: blur(8px); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
+    .sec-title-en { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.35rem; letter-spacing: 1.8px; margin-bottom: 6px; }
+    .sec-sub-en { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.12rem; color: rgba(253, 249, 241, 0.85); margin-bottom: 20px; }
+    .video-frame { border-radius: 12px; overflow: hidden; border: 1.5px solid var(--gold); background: #000; box-shadow: 0 12px 32px rgba(0,0,0,0.65); }
+    .video-frame video { width: 100%; max-height: 450px; display: block; }
+    .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .time-box { background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 12px; padding: 14px 6px; }
+    .time-box strong { display: block; font-family: 'Cinzel', serif; font-size: 1.6rem; color: var(--gold-bright); }
+    .time-box span { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 1px; color: rgba(253, 249, 241, 0.72); }
+    .arabic-poetic-note { font-family: 'Amiri', serif; font-size: 1.25rem; line-height: 1.8; color: var(--gold-bright); direction: rtl; padding: 0 8px; }
+    .keys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 500px) { .keys-grid { grid-template-columns: repeat(2, 1fr); } }
+    .key-btn { background: linear-gradient(160deg, rgba(76, 13, 31, 0.85), rgba(27, 3, 9, 0.95)); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 12px; padding: 13px 8px; cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .key-btn:hover, .key-btn.active { border-color: var(--gold); background: linear-gradient(160deg, rgba(109, 22, 47, 0.95), rgba(45, 7, 18, 0.98)); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25); }
+    .key-btn .k-icon { font-size: 1.3rem; }
+    .key-btn .k-name { font-family: 'Tajawal', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--gold-bright); }
+    .key-story-card { background: var(--ivory); color: var(--bg-deep); border: 1.5px solid var(--gold); border-radius: 12px; padding: 22px 20px; direction: rtl; text-align: right; animation: fadeKey 0.4s ease; }
+    @keyframes fadeKey { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .key-story-card h4 { font-family: 'Amiri', serif; font-size: 1.45rem; color: var(--burgundy-main); margin-bottom: 8px; }
+    .key-story-card p { font-family: 'Tajawal', sans-serif; font-size: 1.05rem; line-height: 1.85; color: #2b0b14; }
+    .words-cloud { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; direction: rtl; }
+    .word-pill { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(212, 175, 55, 0.5); color: var(--gold-bright); padding: 9px 16px; border-radius: 25px; font-family: 'Tajawal', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.25s ease; }
+    .word-pill:hover, .word-pill.viewed { background: linear-gradient(135deg, #c59b27, #ebd07a); color: var(--bg-deep); font-weight: 700; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3); }
+    .word-pill.vid-pill { border-style: double; border-width: 3px; }
+    .bobo-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .polaroid-item { background: #fdfbf7; padding: 12px 12px 22px 12px; width: 255px; border-radius: 4px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6); border: 1px solid #e5dac3; transition: transform 0.35s ease; }
+    .polaroid-item:nth-child(odd) { transform: rotate(-1.8deg); }
+    .polaroid-item:nth-child(even) { transform: rotate(1.8deg); }
+    .polaroid-item:hover { transform: scale(1.04) rotate(0deg); z-index: 3; }
+    .polaroid-item img { width: 100%; height: 235px; object-fit: cover; display: block; margin-bottom: 12px; background: #1a0308; }
+    .polaroid-handwriting { font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 600; color: var(--burgundy-dark); text-align: center; }
+    .memory-modal { display: none; position: fixed; inset: 0; background: rgba(15, 2, 5, 0.88); backdrop-filter: blur(8px); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
+    .memory-modal.open { display: flex; animation: fadeInModal 0.35s ease; }
+    @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+    .digicam-popup { background: #fdfbf7; padding: 14px 14px 26px 14px; max-width: 360px; width: 100%; border-radius: 6px; box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85); border: 2px solid var(--gold); position: relative; text-align: center; animation: printPop 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes printPop { from { opacity: 0; transform: translateY(-25px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .close-popup { position: absolute; top: -15px; right: -15px; width: 36px; height: 36px; border-radius: 50%; background: var(--burgundy-main); color: var(--gold-bright); border: 1.5px solid var(--gold); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+    .popup-media-box { position: relative; width: 100%; background: #140206; margin-bottom: 14px; overflow: hidden; }
+    .popup-media-box img, .popup-media-box video { width: 100%; max-height: 340px; object-fit: cover; display: block; }
+    .popup-tag { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 1.5px; color: var(--burgundy-main); margin-bottom: 6px; display: block; }
+    .popup-arabic-caption { font-family: 'Amiri', serif; font-size: 1.32rem; font-weight: 700; color: var(--burgundy-dark); line-height: 1.6; direction: rtl; padding: 0 6px; }
+    .letter-paper { width: 100%; background: var(--ivory); color: var(--bg-deep); border-radius: 16px; padding: 40px 28px; position: relative; border: 2px solid var(--gold); box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65); }
+    .letter-paper::before { content: ""; position: absolute; inset: 9px; border: 1.5px dotted rgba(156, 118, 24, 0.75); border-radius: 11px; pointer-events: none; }
+    .letter-header { text-align: center; margin-bottom: 22px; }
+    .letter-header small { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 2.5px; color: var(--burgundy-main); }
+    .letter-header h3 { font-family: 'Cinzel', serif; font-size: 1.55rem; color: var(--burgundy-dark); margin-top: 6px; }
+    .letter-arabic-body { font-family: 'Tajawal', sans-serif; font-size: 1.08rem; line-height: 2; color: #24060e; direction: rtl; text-align: right; white-space: pre-line; }
+    .closing-box { width: 100%; text-align: center; padding: 20px 16px; }
+    .closing-arabic { font-family: 'Amiri', serif; font-size: 1.4rem; line-height: 1.9; color: var(--gold-bright); direction: rtl; margin-bottom: 14px; }
+    .closing-english { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.45rem; color: var(--ivory); margin-bottom: 26px; }
+    .read-again-btn { padding: 12px 30px; background: transparent; border: 1.5px solid var(--gold); color: var(--gold-bright); border-radius: 30px; font-family: 'Cinzel', serif; font-size: 0.88rem; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; }
+    .read-again-btn:hover { background: var(--gold); color: var(--bg-deep); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div class="gold-dust" id="goldDust"></div>
+
+  <svg class="lace-corner tl" viewBox="0 0 100 100" fill="none" stroke="#d4af37" stroke-width="0.9">
+    <path d="M0,0 Q50,10 100,0 Q90,50 100,100 Q50,90 0,100 Q10,50 0,0 Z" stroke-dasharray="2 2"/>
+    <path d="M0,28 C28,28 28,0 56,0 C28,0 28,56 0,56 Z"/>
+    <circle cx="20" cy="20" r="9" stroke-dasharray="1.5 1.5"/>
+    <circle cx="46" cy="14" r="4"/>
+    <circle cx="14" cy="46" r="4"/>
+  </svg>
+  <svg class="lace-corner tr" viewBox="0 0 100 100" fill="none" stroke="#d4af37" stroke-width="0.9">
+    <path d="M0,0 Q50,10 100,0 Q90,50 100,100 Q50,90 0,100 Q10,50 0,0 Z" stroke-dasharray="2 2"/>
+    <path d="M0,28 C28,28 28,0 56,0 C28,0 28,56 0,56 Z"/>
+    <circle cx="20" cy="20" r="9" stroke-dasharray="1.5 1.5"/>
+  </svg>
+  <svg class="lace-corner bl" viewBox="0 0 100 100" fill="none" stroke="#d4af37" stroke-width="0.9">
+    <path d="M0,0 Q50,10 100,0 Q90,50 100,100 Q50,90 0,100 Q10,50 0,0 Z" stroke-dasharray="2 2"/>
+    <circle cx="20" cy="20" r="9" stroke-dasharray="1.5 1.5"/>
+  </svg>
+  <svg class="lace-corner br" viewBox="0 0 100 100" fill="none" stroke="#d4af37" stroke-width="0.9">
+    <path d="M0,0 Q50,10 100,0 Q90,50 100,100 Q50,90 0,100 Q10,50 0,0 Z" stroke-dasharray="2 2"/>
+    <circle cx="20" cy="20" r="9" stroke-dasharray="1.5 1.5"/>
+  </svg>
+
+  <div class="gate-wrapper" id="gateWrapper">
+    <div class="envelope-stage" id="envelopeStage" onclick="openEnvelope()">
+      <div class="envelope-prompt">Tap the wax seal to open...</div>
+      <div class="velvet-envelope">
+        <div class="env-flap"></div>
+        <div class="env-pocket"></div>
+        <div class="wax-seal-btn">MAHA</div>
+      </div>
+    </div>
+
+    <div class="pass-card" id="passCard">
+      <div class="pass-greeting">for my bobo</div>
+      <input type="password" id="passInput" class="pass-input" placeholder="•••••••" maxlength="10" inputmode="numeric" />
+      <button class="gold-btn" onclick="unlockSite()">Unlock</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </div>
+  </div>
+
+  <div class="main-wrapper" id="mainWrapper">
+
+    <div class="hero-title">
+      <small>FOR MY BOBO ✦ HAPPY NEW YEAR</small>
+      <h1>MAHA</h1>
+    </div>
+
+    <div class="vintage-radio">
+      <div class="speaker-grille"></div>
+
+      <div class="radio-center">
+        <div class="radio-dial">
+          <div class="dial-needle"></div>
+          <div class="dial-scale">
+            <span>88</span>
+            <span>94</span>
+            <span>OUR SONG</span>
+            <span>104</span>
+            <span>108</span>
+          </div>
+          <div class="song-name">We Are The People — Empire of the Sun</div>
+          <div class="song-lyrics">
+            “I know everything about u.<br>U know everything about me.”
+          </div>
+        </div>
+
+        <div class="radio-controls">
+          <button class="knob-btn" id="radioPlayBtn" onclick="toggleRadio()" title="Play / Pause">▶</button>
+          <div class="equalizer" id="equalizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-grille"></div>
+      <audio id="radioAudio" src="music.mp3" loop></audio>
+    </div>
+
+    <div class="section-card">
+      <h2 class="sec-title-en">It's Always Been You</h2>
+      <p class="sec-sub-en">The sweetest girl in my life ✦</p>
+      <div class="video-frame">
+        <video id="mainVideo" controls playsinline src="vid.mp4"></video>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2 class="sec-title-en">The Timeline</h2>
+      <p class="sec-sub-en">Since 24 . 06 . 2024</p>
+      <div class="timer-grid">
+        <div class="time-box">
+          <strong id="daysVal">0</strong>
+          <span>Days</span>
+        </div>
+        <div class="time-box">
+          <strong id="hoursVal">0</strong>
+          <span>Hours</span>
+        </div>
+        <div class="time-box">
+          <strong id="minsVal">0</strong>
+          <span>Minutes</span>
+        </div>
+        <div class="time-box">
+          <strong id="secsVal">0</strong>
+          <span>Seconds</span>
+        </div>
+      </div>
+      <p class="arabic-poetic-note">
+        "مر كل هالوقت من آخر يوم إلنا بالبيت، ولسّا بشتاق لأيامنا سوا، حتى لتفاصيلها العادية اللي ما كانت عادية أبدًا لأنك معي، لابوبو"
+      </p>
+    </div>
+
+    <div class="section-card">
+      <h2 class="sec-title-en">Keys to Our Old House 🗝️</h2>
+      <p class="sec-sub-en">Tap a key to unlock the memory we left inside each room</p>
+
+      <div class="keys-grid">
+        <button class="key-btn active" onclick="showKeyStory(0, this)">
+          <span class="k-icon">🚿</span>
+          <span class="k-name">مفتاح الحمام</span>
+        </button>
+        <button class="key-btn" onclick="showKeyStory(1, this)">
+          <span class="k-icon">🛏️</span>
+          <span class="k-name">غرفة ماري</span>
+        </button>
+        <button class="key-btn" onclick="showKeyStory(2, this)">
+          <span class="k-icon">🕯️</span>
+          <span class="k-name">غرفة مهوهي</span>
+        </button>
+        <button class="key-btn" onclick="showKeyStory(3, this)">
+          <span class="k-icon">🍽️</span>
+          <span class="k-name">غرفة الأكل</span>
+        </button>
+        <button class="key-btn" onclick="showKeyStory(4, this)">
+          <span class="k-icon">☕</span>
+          <span class="k-name">المطبخ</span>
+        </button>
+        <button class="key-btn" onclick="showKeyStory(5, this)">
+          <span class="k-icon">🌧️</span>
+          <span class="k-name">الحوش</span>
+        </button>
+      </div>
+
+      <div class="key-story-card" id="keyStoryDisplay"></div>
+    </div>
+
+    <div class="section-card">
+      <h2 class="sec-title-en">Our Digicam Roll 📸</h2>
+      <p class="sec-sub-en">Tap any memory title to develop its snapshot</p>
+      <div class="words-cloud" id="wordsCloud"></div>
+    </div>
+
+    <div class="section-card">
+      <h2 class="sec-title-en">Me and My Bobo</h2>
+      <p class="sec-sub-en">Snapshots of us together ✦</p>
+
+      <div class="bobo-gallery">
+        <div class="polaroid-item">
+          <img src="pic1.jpg" alt="pic1" />
+          <div class="polaroid-handwriting">my fav bday.</div>
+        </div>
+        <div class="polaroid-item">
+          <img src="pic2.jpg" alt="pic2" />
+          <div class="polaroid-handwriting">the coolest.</div>
+        </div>
+        <div class="polaroid-item">
+          <img src="pic3.jpg" alt="pic3" />
+          <div class="polaroid-handwriting">love u.</div>
+        </div>
+        <div class="polaroid-item">
+          <img src="pic4.jpg" alt="pic4" />
+          <div class="polaroid-handwriting">late night walks with together ❤️.</div>
+        </div>
+        <div class="polaroid-item">
+          <img src="pic5.jpg" alt="pic5" />
+          <div class="polaroid-handwriting">us everywhere.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-paper">
+      <div class="letter-header">
+        <small>HAPPY NEW YEAR • TWO YEARS OF US</small>
+        <h3>To My Bobo</h3>
+      </div>
+
+      <div class="letter-arabic-body">مهوهي هابي نيو يير لابوبو أول كريسماس ونحنا مو بنفس البيت صح ما كنا نحتفل بالرياض فيه بس ستل كنا سوا ف مو مهم الإحتفال، أولاً بحبك لابوبو ثانيًا اونقر ثالثًا سيكس سيفن، بمزح المهم لابوبو عشنا سنتين بنفس البيت بس حسيت كأني عشت كل عمري بهدول السنتين حرفيًا كانوا أحلى سنين بحياتي الشي الوحيد إللي بندم عليه إننا كنا نطول بالزعل شويات وكمان ما إستغلينا فكرة إننا بنحسن نطلع غير آخر فترة بس ستل عادي إنبسطت لأن حتى طلعات البقالة كنت إنبسط فيها ومشيات آخر الليل، أقول ما بعرف أكتب لك رسايل هيك طويلة بس بتعرفي يعني بحس شو ممكن أكتب، صح لابوبو زعلن إنه مارح نكون سوا يعني أكيد بصلي وبدعي يترتيب وضعنا وربي ييسر لنا طريقنا سوا بنفس المكان لأن مدري ما بتخيل كيف ح إرجع إتأقلم مع حدا مثلك ما بظن حتى إحسن مافيه نفس اللابوبو 🫰 مارح كذب وقول الرياض كانت غربة وسيئة لأ كانت حلوة صراحة بس كانت حلوة بسببك لأن بشوف لو ما كنتِ موجودة كان رأيي ح يتغير أكيد ما كنت ح شوف البيت حلو هيك إذا ما كنتِ موجودة الرياض حلوة أي بس ح تكون اللحظات الحلوة إللي بطلع فيها قليلة أما معك كان طول الوقت حلو والله وحتى لما بتذكر كيف كنا نتهاوش لما نرجع من بيت البنات أو نطلع معهم أقسم بالله كان بيضحك يعني صح وقتها نكون متهاوشين بس لما بتذكر هلق عنجد كان المفروض نضحك لأن كان كله غريب وبيضحك كيف يعني نتهاوش كل ما طلعنا معهم طرقونا عين والله، المهم لابوبو مهوهي بحبك كثير كثير والله حتى بقول الرياض ولا شي بدونك يعني ما حبيت الرياض عشانها بس الرياض حبيتها عشان كانت معك، بحبك كثير ❤️❤️.</div>
+    </div>
+
+    <div class="closing-box">
+      <p class="closing-arabic">
+        بحبك كثير، أنتِ إللي خليتِ الرياض أحلى وكنت حس الرياض هي بيتي لأنها معك، بحبك كثير كثير.
+      </p>
+      <div class="closing-english">to the one who made it home, love u bobo ❤️.</div>
+      <button class="read-again-btn" onclick="readItAgain()">Read It Again</button>
+    </div>
+
+  </div>
+
+  <div class="memory-modal" id="memoryModal" onclick="closeMemoryModal(event)">
+    <div class="digicam-popup" onclick="event.stopPropagation()">
+      <button class="close-popup" onclick="forceCloseModal()">✕</button>
+      <div class="popup-media-box" id="popupMediaBox"></div>
+      <span class="popup-tag" id="popupTag"></span>
+      <div class="popup-arabic-caption" id="popupCaption"></div>
+    </div>
+  </div>
+  <script>
+    function openEnvelope() {
+      document.getElementById("envelopeStage").style.display = "none";
+      document.getElementById("passCard").style.display = "block";
+      document.getElementById("passInput").focus();
+    }
+
+    const SECRET_PASS = "2462026";
+    const passInput = document.getElementById("passInput");
+    const passCard = document.getElementById("passCard");
+    const errorMsg = document.getElementById("errorMsg");
+
+    passInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") unlockSite();
+    });
+
+    function unlockSite() {
+      if (passInput.value.trim() === SECRET_PASS) {
+        document.getElementById("gateWrapper").classList.add("hidden");
+        setTimeout(() => {
+          document.getElementById("mainWrapper").classList.add("visible");
+          toggleRadio(true);
+        }, 450);
+      } else {
+        errorMsg.textContent = "Wrong passcode, try again bobo ✨";
+        passCard.classList.remove("shake");
+        void passCard.offsetWidth;
+        passCard.classList.add("shake");
+        passInput.value = "";
+      }
+    }
+
+    const houseKeys = [
+      {
+        title: "مفتاح الحمام — عفويتنا وضحكنا",
+        story: "حتى أبسط التفاصيل اليومية كانت تتحول لضحك وعفوية بيننا، وكيف كنت دايم أمزح وأقول لك ناخذ شاور سوا وكأن البيت كله مساحة أمان وراحة ما فيها أي رسميات."
+      },
+      {
+        title: "مفتاح غرفة ماري — عالمنا الخاص",
+        story: "المكان اللي كنا نقضي فيه اليوم كله سوا بدون ما نحس بالوقت؛ الغرفة اللي شهدت ضحكنا الهستيري وبكائنا وأسرارنا وكل لحظة ضعف وقوة مرّينا فيها."
+      },
+      {
+        title: "مفتاح غرفة مهوهي — هدنة بعد الزعل",
+        story: "غرفتك اللي كانت دايم تشهد صلحنا بعد أي نقاش؛ نسوي نفسنا معصبين وثقيلين بس من جوا كل همّنا نرجع نحكي ونضحك مع بعض كأن شي ما صار."
+      },
+      {
+        title: "مفتاح غرفة الأكل — سوالف ما تخلص",
+        story: "قعدتنا الطويلة وحكينا اللي ما يخلص؛ يجون البنات يشاركونا السوالف ويروحون ونحنا لسا مكملين، غير فطور الصباح اللي ناكله ونحنا مواصلين مو نايمين بس لأننا جوعانين."
+      },
+      {
+        title: "مفتاح المطبخ — ونسة الطبخ وأسرارنا",
+        story: "لما كنت أطبخ وتوقفين معي تحكين وتسلّيني عشان ما أطفش لحالي، ولما كان يجي أبوك يزورك ويصير المطبخ هو ملجأنا الوحيد اللي نوقف فيه ونحكي براحتنا."
+      },
+      {
+        title: "مفتاح الحوش — دعوات المطر ومقالب الشباك",
+        story: "لما مطرت السماء وطلعنا للحوش ندعي ونبكي من قلبنا تحت المطر، وطبعاً مستحيل أنسى كيف كنت دايم أخوّفك من شباك غرفتك اللي يطل على الحوش."
+      }
+    ];
+
+    function showKeyStory(idx, btn) {
+      document.querySelectorAll(".key-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const item = houseKeys[idx];
+      const box = document.getElementById("keyStoryDisplay");
+      box.style.animation = "none";
+      void box.offsetWidth;
+      box.style.animation = "fadeKey 0.4s ease";
+
+      box.innerHTML = `
+        <h4>${item.title}</h4>
+        <p>${item.story}</p>
+      `;
+    }
+    showKeyStory(0, document.querySelector(".key-btn"));
+
+    const interactiveMemories = [
+      { type: "img", file: "mem1.jpg", label: "معثب", caption: "هون معصبة عشان كنا نتناقش عن الأزواج وقلت لك أنا مو زوجك عشان تعصبي." },
+      { type: "img", file: "mem2.jpg", label: "زعلن", caption: "آخر ليلة بالرياض لما بكينا." },
+      { type: "img", file: "mem3.jpg", label: "صلح الحديبية", caption: "صلح الحديبية بعد ما رجعنا من بيت البنات." },
+      { type: "img", file: "mem4.jpg", label: "نياجين الفاينل", caption: "غرفة مكتحبين الفاينل." },
+      { type: "img", file: "mem5.jpg", label: "أحلى بنوتة", caption: "أحلى بنوتة رايحة الدوام." },
+      { type: "img", file: "mem6.jpg", label: "مستجدين الرياض", caption: "مهوهي مع نافورة مول الرياض." },
+      { type: "img", file: "mem7.jpg", label: "شريفة مكة", caption: "الإمام المنوي." },
+      { type: "img", file: "mem8.jpg", label: "سيقان النعامة", caption: "آخر حل في آخر الشهر." },
+      { type: "img", file: "mem9.jpg", label: "ورق عنب", caption: "أول حبة ورق عنب مهوهي بتلفها." },
+      { type: "img", file: "mem10.jpg", label: "حمام الهنا", caption: "بتدفي عندي بعد الحمام." },
+      { type: "img", file: "mem11.jpg", label: "fav doc", caption: "أحلى دكتورات بالحياة." },
+      { type: "img", file: "mem12.jpg", label: "movie night", caption: "عم تبكي عندي عشان الفيلم." },
+      { type: "img", file: "mem13.jpg", label: "studying", caption: "رحنا مواصلين مشان نثبت للكل إننا ح ندرس." },
+      { type: "img", file: "mem14.jpg", label: "مسلسل أمك بالصالة", caption: "تابعنا مسلسل وقت الأكل وعجبك." },
+      { type: "video", file: "memvid.mp4", label: "🎞️ يا أحن قلب", caption: "كنت زعلانة ومسحتي لي الميكب بعد ما رجعنا من الدوام." }
+    ];
+
+    const wordsCloud = document.getElementById("wordsCloud");
+    interactiveMemories.forEach((mem, index) => {
+      const btn = document.createElement("button");
+      btn.className = "word-pill" + (mem.type === "video" ? " vid-pill" : "");
+      btn.textContent = mem.label;
+      btn.onclick = () => openMemoryModal(index, btn);
+      wordsCloud.appendChild(btn);
+    });
+
+    const radioAudio = document.getElementById("radioAudio");
+    const radioPlayBtn = document.getElementById("radioPlayBtn");
+    const equalizer = document.getElementById("equalizer");
+    const mainVideo = document.getElementById("mainVideo");
+
+    function openMemoryModal(index, btnEl) {
+      btnEl.classList.add("viewed");
+      const mem = interactiveMemories[index];
+      const mediaBox = document.getElementById("popupMediaBox");
+      const tag = document.getElementById("popupTag");
+      const caption = document.getElementById("popupCaption");
+
+      if (mem.type === "video") {
+        pauseRadioIfPlaying();
+        mediaBox.innerHTML = `<video id="popupVidPlayer" src="${mem.file}" controls autoplay playsinline></video>`;
+        tag.textContent = "DIGICAM CLIP ✦ " + mem.label;
+      } else {
+        mediaBox.innerHTML = `<img src="${mem.file}" alt="${mem.label}" />`;
+        tag.textContent = "MEMORY #" + (index + 1);
+      }
+
+      caption.textContent = mem.caption;
+      document.getElementById("memoryModal").classList.add("open");
+    }
+
+    function forceCloseModal() {
+      const vid = document.getElementById("popupVidPlayer");
+      if (vid) vid.pause();
+      document.getElementById("popupMediaBox").innerHTML = "";
+      document.getElementById("memoryModal").classList.remove("open");
+    }
+
+    function closeMemoryModal(e) {
+      if (e.target.id === "memoryModal") forceCloseModal();
+    }
+
+    function toggleRadio(autoStart = false) {
+      if (autoStart || radioAudio.paused) {
+        radioAudio.play().then(() => {
+          radioPlayBtn.textContent = "❚❚";
+          equalizer.classList.add("playing");
+        }).catch(() => {});
+      } else {
+        pauseRadioIfPlaying();
+      }
+    }
+
+    function pauseRadioIfPlaying() {
+      if (!radioAudio.paused) {
+        radioAudio.pause();
+        radioPlayBtn.textContent = "▶";
+        equalizer.classList.remove("playing");
+      }
+    }
+
+    mainVideo.addEventListener("play", pauseRadioIfPlaying);
+
+    const startDate = new Date("2024-06-24T00:00:00").getTime();
+
+    function updateTimeline() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("daysVal").textContent = days;
+      document.getElementById("hoursVal").textContent = hours;
+      document.getElementById("minsVal").textContent = mins;
+      document.getElementById("secsVal").textContent = secs;
+    }
+    setInterval(updateTimeline, 1000);
+    updateTimeline();
+
+    function readItAgain() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const dust = document.getElementById("goldDust");
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement("div");
+      s.className = "sparkle";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.animationDelay = (Math.random() * 4.5) + "s";
+      dust.appendChild(s);
+    }
+  </script>
+</body>
+</html>
